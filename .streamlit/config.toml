@@ -2,8 +2,9 @@
 #   Daun #6E9A74 · Hangat #F0A04B · Krem #FFF3E3 · Teks #3B3A36 · Teks lembut #8A7F72
 #   Dark background #2F3A33
 # Buttons use a slightly deeper leaf (#557F5C) so white labels meet WCAG AA (4.6:1);
-# the exact brand leaf stays in the logo and charts. Captions use #766B5F (5.0:1)
-# because the kit's #8A7F72 is too light for small text on cream.
+# the exact brand leaf stays in the logo and charts. Captions use #62574C (6.8:1)
+# because the kit's #8A7F72 is too light for small text on cream (and on the
+# tinted cards and hero hills, where every text/background pair is >= 4.5:1).
 
 [server]
 maxUploadSize = 10
@@ -32,7 +33,7 @@ textColor = "#3B3A36"
 linkColor = "#557F5C"
 borderColor = "#F0E2CF"
 codeBackgroundColor = "#FFF3E3"
-grayColor = "#766B5F"
+grayColor = "#62574C"
 greenColor = "#557F5C"
 orangeColor = "#D9822B"
 redColor = "#C8553D"

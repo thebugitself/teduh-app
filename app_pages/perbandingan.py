@@ -2,6 +2,8 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
+from utils.art import banner, section
+
 from utils.model import (
     ALL_NAMES,
     MODEL_ICONS,
@@ -23,8 +25,12 @@ metrics = result["metrics"]
 by_model = metrics.set_index("Model")
 best = by_model["Akurasi"].idxmax()
 
-st.caption(":material/insights: Perbandingan model")
-st.title("Seberapa bisa dipercaya hasilnya?")
+st.html(banner('compare'))
+st.html(
+    '<div class="td-rise" style="margin-top:18px">'
+    '<div class="td-eyebrow">Perbandingan model</div>'
+    '<div class="td-title" style="font-size:2.2rem;margin:.4rem 0 .2rem">Seberapa bisa dipercaya hasilnya?</div></div>'
+)
 st.markdown(
     "Sebelum dipakai, tiap model diuji dulu pada mahasiswa yang **belum pernah dilihat** "
     f"saat pelatihan: {result['n_test']} orang, {result['n_pos']} di antaranya mengalami "
@@ -61,7 +67,7 @@ for col, name in zip(cols, ALL_NAMES):
             st.badge("Dipakai di Teduh", icon=":material/check:", color="blue")
 
 # ---- Metric comparison ----------------------------------------------------- #
-st.subheader("Metrik evaluasi")
+section("Metrik evaluasi")
 long = metrics.melt("Model", var_name="Metrik", value_name="Nilai")
 bars = (
     alt.Chart(long)
@@ -109,7 +115,7 @@ with table_col:
         )
 
 # ---- Confusion matrices ---------------------------------------------------- #
-st.subheader("Confusion matrix")
+section("Confusion matrix")
 st.caption(
     "Kotak diagonal adalah tebakan yang tepat. *False negative* (mahasiswa yang depresi "
     "tapi tidak terdeteksi) adalah kesalahan yang paling ingin kita hindari."
@@ -152,7 +158,7 @@ for col, name in zip(cm_cols, ALL_NAMES):
         )
 
 # ---- ROC curves ------------------------------------------------------------ #
-st.subheader("Kurva ROC")
+section("Kurva ROC")
 auc = by_model["ROC-AUC"]
 roc = result["roc"].assign(
     Label=lambda d: d["Model"].map(lambda m: f"{m} (AUC {auc[m]:.4f})")
@@ -182,7 +188,7 @@ st.altair_chart(
 )
 
 # ---- How the vote splits --------------------------------------------------- #
-st.subheader("Cara voting bekerja di data uji")
+section("Cara voting bekerja di data uji")
 st.markdown(
     "Setiap mahasiswa dinilai oleh ketiga model, lalu hasil akhirnya mengikuti **suara "
     "terbanyak** (minimal 2 dari 3). Begini sebaran suaranya di data uji:"

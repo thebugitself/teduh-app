@@ -1,7 +1,9 @@
 import streamlit as st
 
+from utils.art import inject_css
 from utils.brand import FAVICON, header_logo
 from utils.model import load_artifacts
+from utils.theme_watch import theme_watcher
 
 st.set_page_config(
     page_title="Teduh: cek kabar pikiranmu",
@@ -9,6 +11,8 @@ st.set_page_config(
     layout="centered",
 )
 header_logo()
+inject_css()
+theme_watcher()
 
 load_artifacts()
 

@@ -5,16 +5,15 @@ from __future__ import annotations
 import pandas as pd
 import streamlit as st
 
+from utils.art import heart_icon, md_bold, section, weather_name, weather_scene
 from utils.currency import bdt_to_idr, rupiah
 from utils.model import (
     CATEGORIES,
     COST_TRAIN_RANGE,
     FEATURES,
-    MODEL_ICONS,
     MODEL_NAMES,
     POSITIVE,
     THRESHOLD,
-    label_for,
     predict_all,
     verdict,
     vote,
@@ -29,17 +28,6 @@ FEATURE_LABELS = {
     "Cost_without_study": "Biaya hidup per bulan",
 }
 
-VOTING_RULE = (
-    "Jawabanmu dinilai oleh tiga model sekaligus: Random Forest, Decision Tree, dan "
-    "Logistic Regression. Masing-masing memberi satu suara, lalu hasil akhirnya "
-    "mengikuti **suara terbanyak** (minimal 2 dari 3)."
-)
-
-
-def badge_color(label: str):
-    return "orange" if label == POSITIVE else "green"
-
-
 def render_result(answers: dict) -> None:
     """Show the majority-vote result for one student's answers."""
     raw = pd.DataFrame([answers])[FEATURES]
@@ -50,43 +38,53 @@ def render_result(answers: dict) -> None:
     n = len(MODEL_NAMES)
     agreeing = votes if final.label == POSITIVE else n - votes
 
-    # ---- The answer, said kindly ------------------------------------------- #
-    with st.container(border=True, gap="small"):
-        st.caption("Hasil tesmu")
-        st.header(final.headline, icon=final.icon)
-        with st.container(horizontal=True, gap="small"):
-            st.badge(final.label, color=final.color)
-            st.badge(
-                f"{agreeing} dari {n} model sepakat",
-                icon=":material/how_to_vote:",
-                color="gray",
-            )
-        st.markdown(final.message)
+    model_votes = [(name, float(probas[name]) > THRESHOLD) for name in MODEL_NAMES]
 
-    # ---- Small next steps ---------------------------------------------------- #
-    st.subheader("Hal kecil yang bisa kamu lakukan", icon=":material/eco:")
-    st.markdown("\n".join(f"- {tip}" for tip in final.tips))
+    # ---- The weather of your mind ------------------------------------------- #
+    st.html(
+        '<div class="td-rise" style="text-align:center;margin-bottom:6px">'
+        '<div class="td-eyebrow">Cuaca hatimu hari ini</div>'
+        f'<div class="td-title" style="font-size:2.2rem;margin:.35rem 0 0">{weather_name(votes)}</div>'
+        "</div>"
+    )
+    st.html(weather_scene(model_votes))
+    st.html(
+        '<p class="td-sub" style="text-align:center;margin-top:8px">Tiap awan adalah satu '
+        "model. Awan yang <b>hujan</b> melihat tanda depresi, awan yang <b>cerah</b> tidak. "
+        "Apa pun cuacanya, kamu selalu boleh berteduh di sini.</p>"
+    )
+
+    # ---- The answer, said kindly ------------------------------------------- #
+    chip = "warm" if final.label == POSITIVE else "leaf"
+    st.html(
+        '<div class="td-rise" style="margin-top:18px">'
+        '<div style="display:flex;gap:.5rem;flex-wrap:wrap">'
+        f'<span class="td-chip {chip}">{final.label}</span>'
+        f'<span class="td-chip">{votes} dari {n} awan hujan · keputusan {final.agreement}</span>'
+        "</div>"
+        f'<div class="td-title" style="font-size:1.7rem;margin:.7rem 0 .4rem">{final.headline}</div>'
+        f'<p style="margin:0;line-height:1.6">{final.message}</p></div>'
+    )
+
+    # ---- Small next steps, pinned like notes --------------------------------- #
+    section("Hal kecil yang bisa kamu lakukan")
+    st.html(
+        '<div class="td-notes">'
+        + "".join(f'<div class="td-note">{md_bold(t)}</div>' for t in final.tips)
+        + "</div>"
+    )
 
     if final.label == POSITIVE:
-        st.info(
-            "Kalau perasaan berat itu sudah mengganggu tidur, makan, atau kuliahmu, "
-            "atau kamu sempat berpikir untuk menyakiti diri sendiri, tolong segera "
-            "hubungi konselor kampus, psikolog, atau layanan darurat terdekat. "
-            "Kamu berharga, dan kamu pantas dibantu.",
-            title="Kamu nggak harus melewatinya sendirian",
-            icon=":material/favorite:",
+        st.html(
+            f'<div class="td-callout" style="margin-top:10px">{heart_icon()}<div>'
+            "<b>Kamu nggak harus melewatinya sendirian.</b><br>"
+            "Kalau perasaan berat itu sudah mengganggu tidur, makan, atau kuliahmu, atau "
+            "kamu sempat berpikir untuk menyakiti diri sendiri, tolong segera hubungi "
+            "konselor kampus, psikolog, atau layanan darurat terdekat. Kamu berharga, dan "
+            "kamu pantas dibantu.</div></div>"
         )
 
-    # ---- How the vote went --------------------------------------------------- #
-    st.subheader("Suara dari tiap model", icon=":material/how_to_vote:")
-    with st.container(horizontal=True, gap="small"):
-        for name in MODEL_NAMES:
-            label = label_for(float(probas[name]) > THRESHOLD)
-            st.badge(
-                f"{name}: {label.lower()}", icon=MODEL_ICONS[name], color=badge_color(label)
-            )
-    st.caption(VOTING_RULE)
-
+    st.space("small")
     with st.expander("Lihat angka probabilitas tiap model", icon=":material/percent:"):
         cols = st.columns(n)
         for col, name in zip(cols, MODEL_NAMES):

@@ -6,6 +6,8 @@ from pathlib import Path
 
 import streamlit as st
 
+from utils.theme_watch import current_mode
+
 BRAND_DIR = Path(__file__).resolve().parent.parent / "assets" / "brand"
 
 FAVICON = BRAND_DIR / "favicon-48.png"
@@ -16,7 +18,8 @@ MARK_DARK = BRAND_DIR / "teduh-mark-dark.svg"
 
 
 def is_dark() -> bool:
-    return st.context.theme.type == "dark"
+    # Kept in sync with the viewer's light/dark switch by utils/theme_watch.py.
+    return current_mode() == "dark"
 
 
 def header_logo() -> None:

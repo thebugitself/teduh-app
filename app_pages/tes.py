@@ -4,7 +4,7 @@ import streamlit as st
 
 from utils.currency import bdt_to_idr, get_rate, idr_to_bdt, rate_note, rupiah
 from utils.model import CATEGORIES, CGPA_RANGE, COST_TRAIN_RANGE
-from utils.brand import mark
+from utils.art import growth_tree, md_bold
 from utils.ui import disclaimer, render_result
 
 RATE = get_rate()
@@ -152,43 +152,39 @@ step = st.session_state.quiz_step
 
 # ---- Welcome ---------------------------------------------------------------- #
 if step == 0:
-    mark(56)
-    st.title("Hai, gimana kabarmu hari ini?")
-    st.markdown(
-        "Kuliah itu seru, tapi kadang juga bikin capek. Lewat beberapa pertanyaan "
-        "singkat, Teduh bantu kamu melihat apakah ada tanda-tanda depresi yang "
-        "perlu diperhatikan. Santai saja, jawab sesuai keadaanmu sekarang."
+    st.html(
+        '<div class="td-rise" style="text-align:center">'
+        '<div class="td-eyebrow">Tes mandiri</div>'
+        '<div class="td-title" style="font-size:2.3rem;margin:.5rem 0 .4rem">'
+        "Hai, gimana kabarmu hari ini?</div>"
+        '<p class="td-sub" style="max-width:560px;margin:0 auto">Kuliah itu seru, tapi '
+        "kadang juga bikin capek. Jawab beberapa pertanyaan singkat. Tiap jawaban "
+        "menumbuhkan satu daun, dan di akhir kamu akan melihat <b>cuaca hatimu</b>.</p></div>"
     )
-    with st.container(border=True):
-        c1, c2, c3 = st.columns(3)
-        c1.markdown(
-            ":material/timer: **Cuma ±1 menit**  \n"
-            f":gray[{N} pertanyaan pilihan dan isian singkat]"
-        )
-        c2.markdown(
-            ":material/lock: **Jawabanmu aman**  \n"
-            ":gray[Tidak disimpan, hilang saat halaman ditutup]"
-        )
-        c3.markdown(
-            ":material/sentiment_satisfied: **Tanpa benar-salah**  \n"
-            ":gray[Jawab jujur saja, ini bukan ujian]"
-        )
-    st.button(
-        "Yuk, mulai",
-        type="primary",
-        icon=":material/arrow_forward:",
-        icon_position="right",
-        on_click=go,
-        args=(1,),
-        key="start",
+    st.html(growth_tree(0, -1, N))
+    st.html(
+        '<div style="display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center">'
+        f'<span class="td-chip leaf">Cuma ±1 menit, {N} pertanyaan</span>'
+        '<span class="td-chip warm">Tidak disimpan</span>'
+        '<span class="td-chip">Tanpa benar-salah</span></div>'
     )
     st.space("small")
+    with st.container(horizontal_alignment="center"):
+        st.button(
+            "Yuk, tanam daun pertama",
+            type="primary",
+            icon=":material/arrow_forward:",
+            icon_position="right",
+            on_click=go,
+            args=(1,),
+            key="start",
+        )
+    st.space("medium")
     disclaimer()
     st.stop()
 
 # ---- Result ------------------------------------------------------------------ #
 if step > N and st.session_state.answers:
-    st.caption("Terima kasih sudah meluangkan waktu untuk dirimu sendiri :material/favorite:")
     render_result(st.session_state.answers)
     with st.container(horizontal=True, vertical_alignment="center"):
         st.button(
@@ -204,13 +200,29 @@ if step > N and st.session_state.answers:
 # ---- One question per screen --------------------------------------------------- #
 step = min(max(step, 1), N)
 q = QUESTIONS[step - 1]
+answered = sum(st.session_state.get(key_for(x["feature"])) is not None for x in QUESTIONS)
+CHEERS = [
+    "Pelan-pelan saja, ya.",
+    "Daun pertama sudah tumbuh.",
+    "Pohonmu mulai rimbun.",
+    "Sudah setengah jalan, kamu hebat.",
+    "Tinggal sedikit lagi.",
+    "Satu daun terakhir!",
+]
 
-st.caption(f"Pertanyaan {step} dari {N}")
-st.progress(step / N)
+st.html(growth_tree(answered, step - 1, N))
+st.html(
+    f'<p class="td-sub" style="text-align:center;margin-top:-4px">{CHEERS[step - 1]}</p>'
+)
 
-with st.container(border=True):
-    st.subheader(q["title"], icon=q["icon"])
-    st.caption(q["hint"])
+with st.container(key="qcard"):
+    st.html(
+        '<div style="display:flex;gap:16px;align-items:flex-start">'
+        f'<div class="td-qnum" aria-hidden="true">{step:02d}</div><div>'
+        f'<div class="td-eyebrow">Pertanyaan {step} dari {N}</div>'
+        f'<div class="td-title">{q["title"]}</div>'
+        f'<p class="td-sub">{md_bold(q["hint"])}</p></div></div>'
+    )
     value = question_widget(q, key_for(q["feature"]))
     if q["feature"] == "Cost_without_study" and value is not None:
         bdt = idr_to_bdt(value, RATE)
@@ -249,8 +261,8 @@ with st.container(
         )
     else:
         st.button(
-            "Lihat hasilku",
-            icon=":material/auto_awesome:",
+            "Lihat cuaca hatiku",
+            icon=":material/partly_cloudy_day:",
             icon_position="right",
             type="primary",
             on_click=finish,

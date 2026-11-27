@@ -2,6 +2,8 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
+from utils.art import banner, section
+
 from utils.model import (
     ALL_NAMES,
     CATEGORIES,
@@ -62,8 +64,12 @@ def spec_table() -> pd.DataFrame:
     )
 
 
-st.caption(":material/groups: Cek banyak sekaligus")
-st.title("Bantu lebih banyak teman sekaligus")
+st.html(banner('batch'))
+st.html(
+    '<div class="td-rise" style="margin-top:18px">'
+    '<div class="td-eyebrow">Cek banyak sekaligus</div>'
+    '<div class="td-title" style="font-size:2.2rem;margin:.4rem 0 .2rem">Bantu lebih banyak teman sekaligus</div></div>'
+)
 st.markdown(
     "Untuk konselor, dosen wali, atau pengurus organisasi kemahasiswaan. Unggah data "
     "beberapa mahasiswa dalam satu file, dan Teduh akan membantu menandai siapa saja "
@@ -75,7 +81,7 @@ st.caption(
     "Pastikan kamu sudah mendapat izin dari pemilik data."
 )
 
-st.subheader("1 · Siapkan file")
+section("1 · Siapkan file")
 st.markdown(
     "Paling gampang, unduh template di bawah lalu isi datanya. Penjelasan lengkap tiap "
     "kolom ada di panduan."
@@ -106,7 +112,7 @@ with st.container(horizontal=True):
         on_click="ignore",
     )
 
-st.subheader("2 · Unggah di sini")
+section("2 · Unggah di sini")
 currency = st.segmented_control(
     "Mata uang kolom biaya hidup (`Cost_without_study`) di file kamu",
     ["IDR", "BDT"],
@@ -213,7 +219,7 @@ model_input = valid.copy()
 if currency == "IDR":
     model_input["Cost_without_study"] = idr_to_bdt(valid["Cost_without_study"], RATE)
 
-st.subheader("3 · Lihat hasilnya")
+section("3 · Lihat hasilnya")
 if n_valid:
     probas = predict_all(model_input)
     voted = vote(probas)
@@ -320,7 +326,7 @@ with st.container(horizontal=True):
     )
 
 # ---- Vote distribution ----------------------------------------------------- #
-st.subheader("Seberapa kompak ketiga model?")
+section("Seberapa kompak ketiga model?")
 split_order = [f"{v} dari {n_models}" for v in range(n_models, -1, -1)]
 dist = (
     voted["Suara depresi"]
@@ -360,7 +366,7 @@ st.caption(
 )
 
 # ---- Accuracy on the uploaded file (only if it carries labels) -------------- #
-st.subheader("Seberapa tepat di datamu?")
+section("Seberapa tepat di datamu?")
 if not batch.has_label:
     st.caption(
         f"Kalau kondisi sebenarnya sudah diketahui, tambahkan kolom `{TARGET}` (Yes/No) "
