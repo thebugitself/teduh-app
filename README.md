@@ -39,8 +39,8 @@ kalau minimal 2 dari 3 model melihat tanda depresi, hasilnya *terindikasi depres
 
 ## Dataset dan metode
 
-- **Dataset**: *Student Depression Dataset*, 4.464 mahasiswa, 12 fitur, target
-  `Depression` (Yes/No, 26,9% Yes). <!-- TODO: tambahkan link sumber dataset -->
+- **Dataset**: [*Student Depression Detection Dataset*](https://data.mendeley.com/datasets/xn9cb5zpgg/2), 4.464 mahasiswa, 12 fitur, target
+  `Depression` (Yes/No, 26,9% Yes).
 - **Fitur terpilih** (mutual information ≥ 0,005): `Cost_without_study`, `CGPA`,
   `Health_condition`, `Relationship_status`, `Marital_status`, `friend_circle`.
 - **Pra-pemrosesan**: one-hot encoding (`drop_first`), `StandardScaler` untuk fitur
