@@ -63,6 +63,8 @@ teduh/
 │   ├── model.py              # preprocessing, prediksi, voting, evaluasi, validasi file
 │   ├── currency.py           # kurs & konversi Rupiah ↔ Taka
 │   ├── brand.py              # logo & favicon
+│   ├── art.py                # ilustrasi SVG (pohon, awan, cuaca) & gaya CSS
+│   ├── theme_watch.py        # sinkronkan ilustrasi & logo saat tema terang/gelap diganti
 │   └── ui.py                 # komponen tampilan hasil
 ├── assets/brand/             # logo kit Teduh (logo, favicon, ikon, og-image)
 ├── models/                   # model terlatih (.joblib), scaler, urutan fitur
@@ -111,8 +113,9 @@ Notebook membaca `../data/Student_Depression_Dataset.csv` dan menyimpan model ke
 
 ## Tim
 
-<!-- TODO: isi nama & NIM anggota kelompok -->
-
 | Nama | NIM |
 |---|---|
-| | |
+|Akhdan Arif Prayoga|122140099 |
+|Nasrullah Fathul Qoriib|122140162 |
+|Annisa Salsabila|123140070 |
+|Willy Syifa Luthfia|123140071 |
