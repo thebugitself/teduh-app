@@ -1,0 +1,65 @@
+# Teduh theme, matched to the logo kit (assets/brand/README.md):
+#   Daun #6E9A74 · Hangat #F0A04B · Krem #FFF3E3 · Teks #3B3A36 · Teks lembut #8A7F72
+#   Dark background #2F3A33
+# Buttons use a slightly deeper leaf (#557F5C) so white labels meet WCAG AA (4.6:1);
+# the exact brand leaf stays in the logo and charts. Captions use #766B5F (5.0:1)
+# because the kit's #8A7F72 is too light for small text on cream.
+
+[server]
+maxUploadSize = 10
+
+[theme]
+showWidgetBorder = true
+showSidebarBorder = false
+baseRadius = "14px"
+buttonRadius = "999px"
+font = "'Nunito':https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap"
+headingFont = "'DM Sans':https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700&display=swap"
+codeFont = "'JetBrains Mono':https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"
+baseFontSize = 16
+headingFontSizes = ["2.4rem", "1.6rem", "1.25rem", "1.1rem", "1rem", "0.9rem"]
+headingFontWeights = [700, 700, 700, 600, 600, 600]
+metricValueFontSize = "1.9rem"
+metricValueFontWeight = 700
+paddingTop = "2.5rem"
+paddingBottom = "3rem"
+
+[theme.light]
+primaryColor = "#557F5C"
+backgroundColor = "#FFFAF2"
+secondaryBackgroundColor = "#FFF3E3"
+textColor = "#3B3A36"
+linkColor = "#557F5C"
+borderColor = "#F0E2CF"
+codeBackgroundColor = "#FFF3E3"
+grayColor = "#766B5F"
+greenColor = "#557F5C"
+orangeColor = "#D9822B"
+redColor = "#C8553D"
+blueColor = "#4F7CAC"
+violetColor = "#8A6FBF"
+# Random Forest · Decision Tree · Logistic Regression · Voting (brand accent)
+chartCategoricalColors = ["#6E9A74", "#8C8FD1", "#C7A36B", "#F0A04B", "#8A7F72"]
+dataframeHeaderBackgroundColor = "#FFF3E3"
+dataframeBorderColor = "#F0E2CF"
+
+[theme.dark]
+# Same deep leaf as light mode: white button labels need it (the kit's #9CC3A0
+# gives only ~2:1 with white). The light leaf stays in the logo and charts.
+primaryColor = "#557F5C"
+backgroundColor = "#2F3A33"
+secondaryBackgroundColor = "#38453D"
+textColor = "#F3ECE4"
+linkColor = "#B5D6B8"
+borderColor = "#46554B"
+codeBackgroundColor = "#38453D"
+grayColor = "#B3A89E"
+greenColor = "#9CC3A0"
+orangeColor = "#F0A04B"
+redColor = "#EE8A72"
+blueColor = "#8DB3DD"
+violetColor = "#B9A4E8"
+chartCategoricalColors = ["#9CC3A0", "#ABA2EC", "#E0C48F", "#F0A04B", "#B3A89E"]
+dataframeHeaderBackgroundColor = "#38453D"
+dataframeBorderColor = "#46554B"
+dataframeHeaderTextColor = "#F3ECE4"

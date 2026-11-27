@@ -1,0 +1,7 @@
+# Extra packages for running notebooks/Tubes_ML.ipynb (on top of the app's requirements)
+-r requirements.txt
+imbalanced-learn==0.14.2
+matplotlib==3.11.2
+seaborn==0.13.2
+ipywidgets==8.1.9
+ipykernel==7.4.0
